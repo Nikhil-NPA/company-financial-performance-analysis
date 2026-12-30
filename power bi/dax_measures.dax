@@ -1,0 +1,23 @@
+Total Revenue = SUM(fact_financials_pbi[revenue])
+
+Total Gross Profit = SUM(fact_financials_pbi[gross_profit])
+
+Gross Margin % = DIVIDE([Total Gross Profit], [Total Revenue], 0)
+
+Total EBITDA = SUM(fact_financials_pbi[ebitda])
+
+EBITDA Margin % = DIVIDE([Total EBITDA], [Total Revenue], 0)
+
+Total Net Income = SUM(fact_financials_pbi[net_income])
+
+Free Cash Flow = SUM(fact_financials_pbi[free_cash_flow])
+
+Revenue MoM % =
+VAR CurrentRev = [Total Revenue]
+VAR PrevRev = CALCULATE([Total Revenue], DATEADD('Calendar'[Date], -1, MONTH))
+RETURN DIVIDE(CurrentRev - PrevRev, PrevRev)
+
+Revenue YoY % =
+VAR CurrentRev = [Total Revenue]
+VAR PrevYearRev = CALCULATE([Total Revenue], DATEADD('Calendar'[Date], -12, MONTH))
+RETURN DIVIDE(CurrentRev - PrevYearRev, PrevYearRev)
